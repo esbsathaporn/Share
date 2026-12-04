@@ -1,0 +1,929 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.10.20 15:37:26 =~=~=~=~=~=~=~=~=~=~=~=
+terminal length 0
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show clock
+*08:58:07.606 BKK Mon Mar 1 1993
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show running-config
+Building configuration...
+
+Current configuration : 7014 bytes
+!
+version 12.2
+no service pad
+service timestamps debug datetime localtime
+service timestamps log datetime localtime
+service password-encryption
+!
+hostname SW_NGAMWONGWAN
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 5 $1$66av$jeIIVuVRiRJBzVfnb.gJM/
+!
+username networx privilege 15 secret 5 $1$Qic1$1JFzfgSgKgZV/6iKZW9eW.
+aaa new-model
+!
+!
+aaa authentication login ESB group tacacs+ local
+!
+!
+!
+aaa session-id common
+clock timezone BKK 7
+system mtu routing 1500
+vtp mode transparent
+ip subnet-zero
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-352838528
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-352838528
+ revocation-check none
+ rsakeypair TP-self-signed-352838528
+!
+!
+crypto pki certificate chain TP-self-signed-352838528
+ certificate self-signed 01
+  30820245 308201AE A0030201 02020101 300D0609 2A864886 F70D0101 04050030 
+  30312E30 2C060355 04031325 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 33353238 33383532 38301E17 0D393330 33303130 30303035 
+  375A170D 32303031 30313030 30303030 5A303031 2E302C06 03550403 1325494F 
+  532D5365 6C662D53 69676E65 642D4365 72746966 69636174 652D3335 32383338 
+  35323830 819F300D 06092A86 4886F70D 01010105 0003818D 00308189 02818100 
+  AC42F999 BAC4ABDE F56D010E A39919D9 D71F628D B4CCB12D CE7631E0 EA94A7E2 
+  D0E07BE4 82E5DF94 00DE433D D2FCAD59 DB6075E8 592F6EEA F39C19F9 F43A2D0E 
+  DED55B33 BDE560AE 57555066 8A3D9320 D4AAEFED 5DECF5BE 5AEEC6CB 5273AFB1 
+  D3114196 40572C15 2AACA797 7CFE59EE D8348DCE 16187623 2684E7F5 9DA85355 
+  02030100 01A36F30 6D300F06 03551D13 0101FF04 05300301 01FF301A 0603551D 
+  11041330 11820F53 575F4E47 414D574F 4E475741 4E2E301F 0603551D 23041830 
+  168014CF 433A7415 012FE7AC 4CC9B657 6A3CC3B3 B3AE2A30 1D060355 1D0E0416 
+  0414CF43 3A741501 2FE7AC4C C9B6576A 3CC3B3B3 AE2A300D 06092A86 4886F70D 
+  01010405 00038181 00A5FCA4 EF0CE515 4D061773 D9636C0B 87F8AAE7 311B9C96 
+  E3467498 10DAEE39 B8BD15D1 ABA19886 C5DFC18D 5ACA9BA9 EBBD5B43 A467E578 
+  DA0BB35C 57D266C1 C08D5041 98FE3E49 2ACD7BD1 3301E431 3223F3BA 141CE5BC 
+  6785BE98 06036E04 99F609B2 298CACEB 0422DFA5 B97F5E49 48CEE2EA 222B75C7 
+  C5C0E420 F4B789D2 73
+  quit
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+no spanning-tree optimize bpdu transmission
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+!
+vlan 2,5,7,10 
+!
+!
+!
+interface FastEthernet0/1
+ switchport access vlan 2
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/2
+ switchport access vlan 2
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/3
+ switchport access vlan 7
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/4
+ switchport access vlan 2
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/5
+ switchport access vlan 2
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/6
+ switchport access vlan 7
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/7
+ switchport access vlan 2
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/8
+ switchport access vlan 2
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/9
+ switchport access vlan 2
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/10
+ switchport access vlan 2
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/11
+ switchport access vlan 2
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/12
+ description +++ ATA1 +++
+ switchport access vlan 10
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/13
+ switchport access vlan 2
+ switchport voice vlan 10
+ shutdown
+ spanning-tree portfast
+!
+interface FastEthernet0/14
+ description +++ ATA2 +++
+ switchport access vlan 10
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/15
+ description # ATA #
+ switchport access vlan 10
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/16
+ description # ATA #
+ switchport access vlan 10
+ switchport voice vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/17
+ description ++ New ATM ++
+ switchport access vlan 5
+ spanning-tree portfast
+!
+interface FastEthernet0/18
+ description ++ New ATM ++
+ switchport access vlan 5
+ spanning-tree portfast
+!
+interface FastEthernet0/19
+ description +++ RICOH +++
+ switchport access vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/20
+ switchport access vlan 10
+ shutdown
+ spanning-tree portfast
+!
+interface FastEthernet0/21
+ description +++ SECOM +++
+ switchport access vlan 2
+ spanning-tree portfast
+!
+interface FastEthernet0/22
+ description +++ Server +++
+ switchport access vlan 2
+ spanning-tree portfast
+!
+interface FastEthernet0/23
+ description +++ Connect to Router +++
+ switchport mode trunk
+!
+interface FastEthernet0/24
+ description +++ Connect to Router +++
+ switchport mode trunk
+!
+interface GigabitEthernet0/1
+ description +++ Connect to Router +++
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description +++ Connect to Router +++
+ switchport mode trunk
+!
+interface Vlan1
+ no ip address
+ no ip route-cache
+ shutdown
+!
+interface Vlan2
+ ip address 10.176.26.125 255.255.255.0
+ no ip route-cache
+!
+ip default-gateway 10.176.26.126
+no ip http server
+ip http secure-server
+access-list 1 permit 192.168.2.121
+access-list 61 permit 192.168.12.210
+snmp-server view NO_BAD_SNMP iso included
+snmp-server view NO_BAD_SNMP internet included
+snmp-server view NO_BAD_SNMP snmpUsmMIB excluded
+snmp-server view NO_BAD_SNMP snmpVacmMIB excluded
+snmp-server view NO_BAD_SNMP snmpCommunityMIB excluded
+snmp-server view NO_BAD_SNMP transmission.94 excluded
+snmp-server view NO_BAD_SNMP mib-2.34.9 excluded
+snmp-server view NO_BAD_SNMP ciscoFlashMIB excluded
+snmp-server view NO_BAD_SNMP ciscoMgmt.35 excluded
+snmp-server view NO_BAD_SNMP ciscoMgmt.95 excluded
+snmp-server view NO_BAD_SNMP ciscoMgmt.130 excluded
+snmp-server view NO_BAD_SNMP ciscoMgmt.219 excluded
+snmp-server view NO_BAD_SNMP ciscoMgmt.252 excluded
+snmp-server view NO_BAD_SNMP ciscoMgmt.254 excluded
+snmp-server view NO_BAD_SNMP ciscoExperiment.997 excluded
+snmp-server community c1$C0sw1234 view NO_BAD_SNMP RO 1
+tacacs-server host 192.168.2.13 key 7 0205551F28561C361D1C5A4D
+tacacs-server directed-request
+!
+control-plane
+!
+banner login ^CCC
+#######################################################################
+#                                                                     #
+#        E A S Y B U Y                 Maintained by : TRUE MNS       #
+#        =============              Telephone No. : 0-2900-9191 # 3   #
+#         SW_NGAMWONGWAN               Only authorized access user.   #
+#                                                                     #
+#######################################################################
+^C
+!
+line con 0
+line vty 0 4
+ login authentication ESB
+ transport input ssh
+line vty 5 15
+ transport input ssh
+!
+ntp clock-period 36029333
+ntp server 192.168.3.247
+end
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show running-config | include username
+username networx privilege 15 secret 5 $1$Qic1$1JFzfgSgKgZV/6iKZW9eW.
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show license
+                      ^
+% Invalid input detected at '^' marker.
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show version
+Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 12.2(50)SE5, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2010 by Cisco Systems, Inc.
+Compiled Tue 28-Sep-10 13:44 by prod_rel_team
+Image text-base: 0x00003000, data-base: 0x01400000
+
+ROM: Bootstrap program is C2960 boot loader
+BOOTLDR: C2960 Boot Loader (C2960-HBOOT-M) Version 12.2(44)SE5, RELEASE SOFTWARE (fc1)
+
+SW_NGAMWONGWAN uptime is 1 hour, 58 minutes
+System returned to ROM by power-on
+System image file is "flash:c2960-lanbasek9-mz.122-50.SE5/c2960-lanbasek9-mz.122-50.SE5.bin"
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+cisco WS-C2960-24TT-L (PowerPC405) processor (revision P0) with 65536K bytes of memory.
+Processor board ID FCQ1611X3G7
+Last reset from power-on
+2 Virtual Ethernet interfaces
+24 FastEthernet interfaces
+2 Gigabit Ethernet interfaces
+The password-recovery mechanism is enabled.
+
+64K bytes of flash-simulated non-volatile configuration memory.
+Base ethernet MAC Address       : 5C:50:15:07:E3:80
+Motherboard assembly number     : 73-11473-11
+Power supply part number        : 341-0097-03
+Motherboard serial number       : FCQ1611043S
+Power supply serial number      : DCA160287C8
+Model revision number           : P0
+Motherboard revision number     : A0
+Model number                    : WS-C2960-24TT-L
+System serial number            : FCQ1611X3G7
+Top Assembly Part Number        : 800-29859-06
+Top Assembly Revision Number    : C0
+Version ID                      : V10
+CLEI Code Number                : COMCX00ARB
+Hardware Board Revision Number  : 0x01
+
+
+Switch Ports Model              SW Version            SW Image                 
+------ ----- -----              ----------            ----------               
+*    1 26    WS-C2960-24TT-L    12.2(50)SE5           C2960-LANBASEK9-M        
+
+
+Configuration register is 0xF
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show inventory
+NAME: "1", DESCR: "WS-C2960-24TT-L"
+PID: WS-C2960-24TT-L   , VID: V10, SN: FCQ1611X3G7
+
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show switch
+                     ^
+% Invalid input detected at '^' marker.
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show interfaces status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/2                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/3                        notconnect   7            auto   auto 10/100BaseTX
+Fa0/4                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/5                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/6                        notconnect   7            auto   auto 10/100BaseTX
+Fa0/7                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/8                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/9                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/10                       notconnect   2            auto   auto 10/100BaseTX
+Fa0/11                       notconnect   2            auto   auto 10/100BaseTX
+Fa0/12    +++ ATA1 +++       notconnect   10           auto   auto 10/100BaseTX
+Fa0/13                       disabled     2            auto   auto 10/100BaseTX
+Fa0/14    +++ ATA2 +++       notconnect   10           auto   auto 10/100BaseTX
+Fa0/15    # ATA #            notconnect   10           auto   auto 10/100BaseTX
+Fa0/16    # ATA #            notconnect   10           auto   auto 10/100BaseTX
+Fa0/17    ++ New ATM ++      notconnect   5            auto   auto 10/100BaseTX
+Fa0/18    ++ New ATM ++      notconnect   5            auto   auto 10/100BaseTX
+Fa0/19    +++ RICOH +++      notconnect   10           auto   auto 10/100BaseTX
+Fa0/20                       disabled     10           auto   auto 10/100BaseTX
+Fa0/21    +++ SECOM +++      notconnect   2            auto   auto 10/100BaseTX
+Fa0/22    +++ Server +++     notconnect   2            auto   auto 10/100BaseTX
+Fa0/23    +++ Connect to Rou notconnect   1            auto   auto 10/100BaseTX
+Fa0/24    +++ Connect to Rou notconnect   1            auto   auto 10/100BaseTX
+Gi0/1     +++ Connect to Rou notconnect   1            auto   auto 10/100/1000BaseTX
+Gi0/2     +++ Connect to Rou notconnect   1            auto   auto 10/100/1000BaseTX
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+Vlan1                  unassigned      YES NVRAM  administratively down down    
+Vlan2                  10.176.26.125   YES NVRAM  up                    down    
+FastEthernet0/1        unassigned      YES unset  down                  down    
+FastEthernet0/2        unassigned      YES unset  down                  down    
+FastEthernet0/3        unassigned      YES unset  down                  down    
+FastEthernet0/4        unassigned      YES unset  down                  down    
+FastEthernet0/5        unassigned      YES unset  down                  down    
+FastEthernet0/6        unassigned      YES unset  down                  down    
+FastEthernet0/7        unassigned      YES unset  down                  down    
+FastEthernet0/8        unassigned      YES unset  down                  down    
+FastEthernet0/9        unassigned      YES unset  down                  down    
+FastEthernet0/10       unassigned      YES unset  down                  down    
+FastEthernet0/11       unassigned      YES unset  down                  down    
+FastEthernet0/12       unassigned      YES unset  down                  down    
+FastEthernet0/13       unassigned      YES unset  administratively down down    
+FastEthernet0/14       unassigned      YES unset  down                  down    
+FastEthernet0/15       unassigned      YES unset  down                  down    
+FastEthernet0/16       unassigned      YES unset  down                  down    
+FastEthernet0/17       unassigned      YES unset  down                  down    
+FastEthernet0/18       unassigned      YES unset  down                  down    
+FastEthernet0/19       unassigned      YES unset  down                  down    
+FastEthernet0/20       unassigned      YES unset  administratively down down    
+FastEthernet0/21       unassigned      YES unset  down                  down    
+FastEthernet0/22       unassigned      YES unset  down                  down    
+FastEthernet0/23       unassigned      YES unset  down                  down    
+FastEthernet0/24       unassigned      YES unset  down                  down    
+GigabitEthernet0/1     unassigned      YES unset  down                  down    
+GigabitEthernet0/2     unassigned      YES unset  down                  down    
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show interfaces description
+Interface                      Status         Protocol Description
+Vl1                            admin down     down     
+Vl2                            up             down     
+Fa0/1                          down           down     
+Fa0/2                          down           down     
+Fa0/3                          down           down     
+Fa0/4                          down           down     
+Fa0/5                          down           down     
+Fa0/6                          down           down     
+Fa0/7                          down           down     
+Fa0/8                          down           down     
+Fa0/9                          down           down     
+Fa0/10                         down           down     
+Fa0/11                         down           down     
+Fa0/12                         down           down     +++ ATA1 +++
+Fa0/13                         admin down     down     
+Fa0/14                         down           down     +++ ATA2 +++
+Fa0/15                         down           down     # ATA #
+Fa0/16                         down           down     # ATA #
+Fa0/17                         down           down     ++ New ATM ++
+Fa0/18                         down           down     ++ New ATM ++
+Fa0/19                         down           down     +++ RICOH +++
+Fa0/20                         admin down     down     
+Fa0/21                         down           down     +++ SECOM +++
+Fa0/22                         down           down     +++ Server +++
+Fa0/23                         down           down     +++ Connect to Router +++
+Fa0/24                         down           down     +++ Connect to Router +++
+Gi0/1                          down           down     +++ Connect to Router +++
+Gi0/2                          down           down     +++ Connect to Router +++
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show interfaces transceiver detail
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show mac address-table
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+ All    0100.0ccc.cccc    STATIC      CPU
+ All    0100.0ccc.cccd    STATIC      CPU
+ All    0180.c200.0000    STATIC      CPU
+ All    0180.c200.0001    STATIC      CPU
+ All    0180.c200.0002    STATIC      CPU
+ All    0180.c200.0003    STATIC      CPU
+ All    0180.c200.0004    STATIC      CPU
+ All    0180.c200.0005    STATIC      CPU
+ All    0180.c200.0006    STATIC      CPU
+ All    0180.c200.0007    STATIC      CPU
+ All    0180.c200.0008    STATIC      CPU
+ All    0180.c200.0009    STATIC      CPU
+ All    0180.c200.000a    STATIC      CPU
+ All    0180.c200.000b    STATIC      CPU
+ All    0180.c200.000c    STATIC      CPU
+ All    0180.c200.000d    STATIC      CPU
+ All    0180.c200.000e    STATIC      CPU
+ All    0180.c200.000f    STATIC      CPU
+ All    0180.c200.0010    STATIC      CPU
+ All    ffff.ffff.ffff    STATIC      CPU
+Total Mac Addresses for this criterion: 20
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show etherchannel summary
+Flags:  D - down        P - bundled in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+
+        M - not in use, minimum links not met
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 0
+Number of aggregators:           0
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show cdp neighbors detail
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show lldp neighbors
+% LLDP is not enabled
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show vtp status
+VTP Version                     : running VTP1 (VTP2 capable)
+Configuration Revision          : 0
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 9
+VTP Operating Mode              : Transparent
+VTP Domain Name                 : 
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Disabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x73 0xF7 0x68 0x85 0x0C 0x31 0x14 0xFA 
+Configuration last modified by 0.0.0.0 at 0-0-00 00:00:00
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show vlan
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/23, Fa0/24, Gi0/1, Gi0/2
+2    VLAN0002                         active    Fa0/1, Fa0/2, Fa0/4, Fa0/5
+                                                Fa0/7, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/13, Fa0/21, Fa0/22
+5    VLAN0005                         active    Fa0/17, Fa0/18
+7    VLAN0007                         active    Fa0/3, Fa0/6
+10   VLAN0010                         active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/19, Fa0/20
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 
+
+VLAN Type  SAID       MTU   Parent RingNo BridgeNo Stp  BrdgMode Trans1 Trans2
+---- ----- ---------- ----- ------ ------ -------- ---- -------- ------ ------
+1    enet  100001     1500  -      -      -        -    -        0      0   
+2    enet  100002     1500  -      -      -        -    -        0      0   
+5    enet  100005     1500  -      -      -        -    -        0      0   
+7    enet  100007     1500  -      -      -        -    -        0      0   
+10   enet  100010     1500  -      -      -        -    -        0      0   
+1002 fddi  101002     1500  -      -      -        -    -        0      0   
+1003 tr    101003     1500  -      -      -        -    -        0      0   
+1004 fdnet 101004     1500  -      -      -        ieee -        0      0   
+1005 trnet 101005     1500  -      -      -        ibm  -        0      0   
+
+Remote SPAN VLANs
+------------------------------------------------------------------------------
+
+
+Primary Secondary Type              Ports
+------- --------- ----------------- ------------------------------------------
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show interfaces trunk
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show spanning-tree root
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show spanning-tree
+
+No spanning tree instance exists.
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show ip protocols
+                        ^
+% Invalid input detected at '^' marker.
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show ip route
+                        ^
+% Invalid input detected at '^' marker.
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show ip route static
+                        ^
+% Invalid input detected at '^' marker.
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show ntp status
+Clock is unsynchronized, stratum 16, no reference clock
+nominal freq is 119.2092 Hz, actual freq is 119.2075 Hz, precision is 2**18
+reference time is 00000000.00000000 (07:00:00.000 BKK Mon Jan 1 1900)
+clock offset is 0.0000 msec, root delay is 0.00 msec
+root dispersion is 0.00 msec, peer dispersion is 0.00 msec
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show ntp associations
+
+      address         ref clock     st  when  poll reach  delay  offset    disp
+ ~192.168.3.247    0.0.0.0          16     -    64    0     0.0    0.00  16000.
+ * master (synced), # master (unsynced), + selected, - candidate, ~ configured
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show ip arp
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.176.26.125           -   5c50.1507.e3c1  ARPA   Vlan2
+Internet  10.176.26.126           0   Incomplete      ARPA   
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show processes cpu history
+                                                              
+                   22222111111111                             
+    9999966666666660000022229999944444444444444444444444444444
+100                                                           
+ 90                                                           
+ 80                                                           
+ 70                                                           
+ 60                                                           
+ 50                                                           
+ 40                                                           
+ 30                                                           
+ 20                *****    *****                             
+ 10 *****************************                             
+   0....5....1....1....2....2....3....3....4....4....5....5....
+             0    5    0    5    0    5    0    5    0    5    
+               CPU% per second (last 60 seconds)
+                                                              
+    21  111111 111 1111 111111111 1 111 11111111 111 111111112
+    0089011000901080000701101100070800090000000080008000000101
+100                                                           
+ 90                                                           
+ 80                                                           
+ 70                                                           
+ 60                                                           
+ 50                                                           
+ 40                                                           
+ 30                                                           
+ 20 *                                                        *
+ 10 #***************************************************#****#
+   0....5....1....1....2....2....3....3....4....4....5....5....
+             0    5    0    5    0    5    0    5    0    5    
+               CPU% per minute (last 60 minutes)
+              * = maximum CPU%   # = average CPU%
+                                                                          
+    5                                                                     
+    1                                                                     
+100                                                                       
+ 90                                                                       
+ 80                                                                       
+ 70                                                                       
+ 60                                                                       
+ 50 *                                                                     
+ 40 *                                                                     
+ 30 *                                                                     
+ 20 *                                                                     
+ 10 *                                                                     
+   0....5....1....1....2....2....3....3....4....4....5....5....6....6....7.
+             0    5    0    5    0    5    0    5    0    5    0    5    0 
+                   CPU% per hour (last 72 hours)
+                  * = maximum CPU%   # = average CPU%
+
+SW_NGAMWONGWAN#!---------------------------------------------------
+SW_NGAMWONGWAN#show boot
+BOOT path-list      : flash:c2960-lanbasek9-mz.122-50.SE5/c2960-lanbasek9-mz.122-50.SE5.bin
+Config file         : flash:/config.text
+Private Config file : flash:/private-config.text
+Enable Break        : no
+Manual Boot         : no
+HELPER path-list    : 
+Auto upgrade        : yes
+Auto upgrade path   : 
+NVRAM/Config file
+      buffer size:   65536
+Timeout for Config
+          Download:    0 seconds
+Config Download 
+       via DHCP:       disabled (next boot: disabled)
+SW_NGAMWONGWAN#!---------------------
+SW_NGAMWONGWAN#sh logging
+Syslog logging: enabled (0 messages dropped, 0 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+
+
+
+No Inactive Message Discriminator.
+
+
+    Console logging: level debugging, 10 messages logged, xml disabled,
+                     filtering disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 10 messages logged, xml disabled,
+                     filtering disabled
+    Exception Logging: size (4096 bytes)
+    Count and timestamp logging messages: disabled
+    File logging: disabled
+    Persistent logging: disabled
+
+No active filter modules.
+
+    Trap logging: level informational, 14 message lines logged
+
+Log Buffer (4096 bytes):
+
+*Mar  1 00:00:32.119: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Mar  1 00:00:33.269: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan
+*Mar  1 07:00:35: %SYS-6-CLOCKUPDATE: System clock has been updated from 00:00:35 UTC Mon Mar 1 1993 to 07:00:35 BKK Mon Mar 1 1993, configured from console by console.
+*Mar  1 07:00:36: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan2, changed state to down
+*Mar  1 07:00:36: %SYS-5-CONFIG_I: Configured from memory by console
+*Mar  1 07:00:36: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 12.2(50)SE5, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2010 by Cisco Systems, Inc.
+Compiled Tue 28-Sep-10 13:44 by prod_rel_team
+*Mar  1 07:00:36: %SSH-5-ENABLED: SSH 1.99 has been enabled
+*Mar  1 07:00:37: %LINK-5-CHANGED: Interface FastEthernet0/13, changed state to administratively down
+*Mar  1 07:00:38: %LINK-5-CHANGED: Interface FastEthernet0/20, changed state to administratively down
+*Mar  1 07:00:38: %LINK-5-CHANGED: Interface Vlan1, changed state to administratively down
+SW_NGAMWONGWAN#show clock
+*08:59:46.073 BKK Mon Mar 1 1993
+SW_NGAMWONGWAN#sh int status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/2                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/3                        notconnect   7            auto   auto 10/100BaseTX
+Fa0/4                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/5                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/6                        notconnect   7            auto   auto 10/100BaseTX
+Fa0/7                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/8                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/9                        notconnect   2            auto   auto 10/100BaseTX
+Fa0/10                       notconnect   2            auto   auto 10/100BaseTX
+Fa0/11                       notconnect   2            auto   auto 10/100BaseTX
+Fa0/12    +++ ATA1 +++       notconnect   10           auto   auto 10/100BaseTX
+Fa0/13                       disabled     2            auto   auto 10/100BaseTX
+Fa0/14    +++ ATA2 +++       notconnect   10           auto   auto 10/100BaseTX
+Fa0/15    # ATA #            notconnect   10           auto   auto 10/100BaseTX
+Fa0/16    # ATA #            notconnect   10           auto   auto 10/100BaseTX
+Fa0/17    ++ New ATM ++      notconnect   5            auto   auto 10/100BaseTX
+Fa0/18    ++ New ATM ++      notconnect   5            auto   auto 10/100BaseTX
+Fa0/19    +++ RICOH +++      notconnect   10           auto   auto 10/100BaseTX
+Fa0/20                       disabled     10           auto   auto 10/100BaseTX
+Fa0/21    +++ SECOM +++      notconnect   2            auto   auto 10/100BaseTX
+Fa0/22    +++ Server +++     notconnect   2            auto   auto 10/100BaseTX
+Fa0/23    +++ Connect to Rou notconnect   1            auto   auto 10/100BaseTX
+Fa0/24    +++ Connect to Rou notconnect   1            auto   auto 10/100BaseTX
+Gi0/1     +++ Connect to Rou notconnect   1            auto   auto 10/100/1000BaseTX
+Gi0/2     +++ Connect to Rou notconnect   1            auto   auto 10/100/1000BaseTX
+SW_NGAMWONGWAN# 
+Boot Sector Filesystem (bs) installed, fsid: 2
+Base ethernet MAC Address: 5c:50:15:07:e3:80
+Xmodem file system is available.
+The password-recovery mechanism is enabled.
+Initializing Flash...
+flashfs[0]: 541 files, 19 directories
+flashfs[0]: 0 orphaned files, 0 orphaned directories
+flashfs[0]: Total bytes: 32514048
+flashfs[0]: Bytes used: 11564032
+flashfs[0]: Bytes available: 20950016
+flashfs[0]: flashfs fsck took 11 seconds.
+...done Initializing Flash.
+done.
+Loading "flash:c2960-lanbasek9-mz.122-50.SE5/c2960-lanbasek9-mz.122-50.SE5.bin"...@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+File "flash:c2960-lanbasek9-mz.122-50.SE5/c2960-lanbasek9-mz.122-50.SE5.bin" uncompressed and installed, entry point: 0x3000
+executing...
+
+              Restricted Rights Legend
+
+Use, duplication, or disclosure by the Government is
+subject to restrictions as set forth in subparagraph
+(c) of the Commercial Computer Software - Restricted
+Rights clause at FAR sec. 52.227-19 and subparagraph
+(c) (1) (ii) of the Rights in Technical Data and Computer
+Software clause at DFARS sec. 252.227-7013.
+
+           cisco Systems, Inc.
+           170 West Tasman Drive
+           San Jose, California 95134-1706
+
+
+
+Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 12.2(50)SE5, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2010 by Cisco Systems, Inc.
+Compiled Tue 28-Sep-10 13:44 by prod_rel_team
+Image text-base: 0x00003000, data-base: 0x01400000
+
+Initializing flashfs...
+
+fsck: Disable shadow buffering due to heap fragmentation.
+flashfs[1]: 541 files, 19 directories
+flashfs[1]: 0 orphaned files, 0 orphaned directories
+flashfs[1]: Total bytes: 32514048
+flashfs[1]: Bytes used: 11564032
+flashfs[1]: Bytes available: 20950016
+flashfs[1]: flashfs fsck took 2 seconds.
+flashfs[1]: Initialization complete....done Initializing flashfs.
+
+Checking for Bootloader upgrade.. not needed
+POST: CPU MIC register Tests : Begin
+POST: CPU MIC register Tests : End, Status Passed
+
+POST: PortASIC Memory Tests : Begin
+POST: PortASIC Memory Tests : End, Status Passed
+
+POST: CPU MIC interface Loopback Tests : Begin
+POST: CPU MIC interface Loopback Tests : End, Status Passed
+
+POST: PortASIC RingLoopback Tests : Begin
+POST: PortASIC RingLoopback Tests : End, Status Passed
+
+POST: PortASIC CAM Subsystem Tests : Begin
+POST: PortASIC CAM Subsystem Tests : End, Status Passed
+
+POST: PortASIC Port Loopback Tests : Begin
+POST: PortASIC Port Loopback Tests : End, Status Passed
+
+Waiting for Port download...Complete
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+cisco WS-C2960-24TT-L (PowerPC405) processor (revision P0) with 65536K bytes of memory.
+Processor board ID FCQ1611X3G7
+Last reset from power-on
+1 Virtual Ethernet interface
+24 FastEthernet interfaces
+2 Gigabit Ethernet interfaces
+The password-recovery mechanism is enabled.
+
+64K bytes of flash-simulated non-volatile configuration memory.
+Base ethernet MAC Address       : 5C:50:15:07:E3:80
+Motherboard assembly number     : 73-11473-11
+Power supply part number        : 341-0097-03
+Motherboard serial number       : FCQ1611043S
+Power supply serial number      : DCA160287C8
+Model revision number           : P0
+Motherboard revision number     : A0
+Model number                    : WS-C2960-24TT-L
+System serial number            : FCQ1611X3G7
+Top Assembly Part Number        : 800-29859-06
+Top Assembly Revision Number    : C0
+Version ID                      : V10
+CLEI Code Number                : COMCX00ARB
+Hardware Board Revision Number  : 0x01
+
+
+Switch Ports Model              SW Version            SW Image                 
+------ ----- -----              ----------            ----------               
+*    1 26    WS-C2960-24TT-L    12.2(50)SE5           C2960-LANBASEK9-M        
+
+
+
+
+Press RETURN to get started!
+
+
+*Mar  1 00:00:32.119: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Mar  1 00:00:33.269: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan
+*Mar  1 07:00:35: %SYS-6-CLOCKUPDATE: System clock has been updated from 00:00:35 UTC Mon Mar 1 1993 to 07:00:35 BKK Mon Mar 1 1993, configured from console by console.
+*Mar  1 07:00:36: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan2, changed state to down
+*Mar  1 07:00:36: %SYS-5-CONFIG_I: Configured from memory by console
+*Mar  1 07:00:36: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 12.2(50)SE5, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2010 by Cisco Systems, Inc.
+Compiled Tue 28-Sep-10 13:44 by prod_rel_team
+*Mar  1 07:00:36: %SSH-5-ENABLED: SSH 1.99 has been enabled
+*Mar  1 07:00:37: %LINK-5-CHANGED: Interface FastEthernet0/13, changed state to administratively down
+*Mar  1 07:00:38: %LINK-5-CHANGED: Interface FastEthernet0/20, changed state to administratively down
+*Mar  1 07:00:38: %LINK-5-CHANGED: Interface Vlan1, changed state to administratively down
+SW_NGAMWONGWAN>en
+Password: 
+SW_NGAMWONGWAN#sh logging
+Syslog logging: enabled (0 messages dropped, 0 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+
+
+
+No Inactive Message Discriminator.
+
+
+    Console logging: level debugging, 10 messages logged, xml disabled,
+                     filtering disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 10 messages logged, xml disabled,
+                     filtering disabled
+    Exception Logging: size (4096 bytes)
+    Count and timestamp logging messages: disabled
+    File logging: disabled
+    Persistent logging: disabled
+
+No active filter modules.
+
+    Trap logging: level informational, 14 message lines logged
+ --More--         
+Log Buffer (4096 bytes):
+
+*Mar  1 00:00:32.119: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Mar  1 00:00:33.269: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan
+*Mar  1 07:00:35: %SYS-6-CLOCKUPDATE: System clock has been updated from 00:00:35 UTC Mon Mar 1 1993 to 07:00:35 BKK Mon Mar 1 1993, configured from console by console.
+*Mar  1 07:00:36: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan2, changed state to down
+*Mar  1 07:00:36: %SYS-5-CONFIG_I: Configured from memory by console
+*Mar  1 07:00:36: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 12.2(50)SE5, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2010 by Cisco Systems, Inc.
+Compiled Tue 28-Sep-10 13:44 by prod_rel_team
+*Mar  1 07:00:36: %SSH-5-ENABLED: SSH 1.99 has been enabled
+*Mar  1 07:00:37: %LINK-5-CHANGED: Interface FastEthernet0/13, changed state to administratively down
+*Mar  1 07:00:38: %LINK-5-CHANGED: Interface FastEthernet0/20, changed state to administratively down
+ --More--         *Mar  1 07:00:38: %LINK-5-CHANGED: Interface Vlan1, changed state to administratively down
+SW_NGAMWONGWAN#
